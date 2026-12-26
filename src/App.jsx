@@ -4,6 +4,18 @@ import Title from "./components/Title.jsx";
 import ServiceLogo from "./components/ServiceLogo.jsx";
 import FileExample from "./components/FileExample.jsx";
 
+const meteors = Array.from({ length: 28 }, (_, i) => {
+  const depth = ((i * 13) % 29) / 29;
+  const duration = 1.7 + depth * 2.4;
+  return {
+    left: `${((i * 17) % 28 + 0.5) / 28 * 100}%`,
+    "--flight": `${duration}s`,
+    "--phase": `${-duration * ((i * 5 + 3) % 28) / 28}s`,
+    "--tail": `${5 + (1 - depth) * 13}vmin`,
+    "--brightness": 0.95 - depth * 0.65,
+  };
+});
+
 const CATEGORIES = [
   ["all", "Все"],
   ["Global", "Зарубежные"],
@@ -187,6 +199,11 @@ export default function App() {
   return (
     <div className={`universe rm ${cosmos ? "rm-cosmos" : ""}`}>
       <div className="stars" aria-hidden="true" />
+      {cosmos && (
+        <div className="rm-sky" aria-hidden="true">
+          {meteors.map((style, i) => <i key={i} style={style} />)}
+        </div>
+      )}
       <header className="header">
         <a className="logo" href="/">
           <img className="logo-avatar" src="/media/tdg-macbook.png" alt="TDG" />

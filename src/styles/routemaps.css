@@ -39,10 +39,35 @@
 .rm-example { border-top: 1px solid var(--line); padding-top: 16px; }
 .rm-example[open] summary { margin-bottom: 10px; }
 .rm-cat { color: var(--accent); font-size: 32px; }
-.rm-cosmos .stars { opacity: .8; background-size: 37px 37px; mask-image: none; }
+.rm-cosmos .stars { opacity: .5; mask-image: none; }
+.rm-sky { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .rm-cosmos .stars { animation: rm-flight 5s linear infinite; }
-  @keyframes rm-flight { to { background-position: 74px 148px; } }
+  .rm-sky {
+    display: block; position: fixed; inset: 0 -60vh 0 0;
+    pointer-events: none; overflow: hidden;
+  }
+  .rm-sky i {
+    position: absolute; top: -5vh; width: 3px; height: 3px;
+    border-radius: 50%; background: #fff;
+    box-shadow: 0 0 5px 1px #e3cbff, 0 0 14px 3px #a654ff;
+    animation: rm-fall var(--flight) linear var(--phase) infinite;
+  }
+  .rm-sky i::after {
+    content: ""; position: absolute; top: 0; left: 50%;
+    width: var(--tail); height: 3px; transform-origin: left center;
+    transform: rotate(-61.39deg);
+    background: linear-gradient(90deg, #fff, #d5afff 14%, #ac67ff77 48%, transparent);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  @keyframes rm-fall {
+    0% { opacity: 0; transform: translate3d(0, 0, 0); }
+    10%, 65% { opacity: var(--brightness); }
+    85%, 100% { opacity: 0; transform: translate3d(calc(-60vh * var(--distance, 1)), calc(110vh * var(--distance, 1)), 0); }
+  }
+  @media (max-width: 600px) {
+    .rm-sky { right: -25vh; --distance: .42; }
+    .rm-sky i:nth-child(even) { display: none; }
+  }
 }
 .rm-workspace > * { min-width: 0; padding: 26px 30px; }
 .rm-workspace aside { border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; }
