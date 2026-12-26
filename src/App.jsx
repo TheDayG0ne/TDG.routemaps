@@ -4,15 +4,16 @@ import Title from "./components/Title.jsx";
 import ServiceLogo from "./components/ServiceLogo.jsx";
 import FileExample from "./components/FileExample.jsx";
 
-const meteors = Array.from({ length: 28 }, (_, i) => {
+const activation = "thedayg0ne";
+const meteors = Array.from({ length: 36 }, (_, i) => {
   const depth = ((i * 13) % 29) / 29;
   const duration = 1.7 + depth * 2.4;
   return {
-    left: `${((i * 17) % 28 + 0.5) / 28 * 100}%`,
+    left: `${((i * 17) % 36 + 0.5) / 36 * 100}%`,
     "--flight": `${duration}s`,
-    "--phase": `${-duration * ((i * 5 + 3) % 28) / 28}s`,
-    "--tail": `${5 + (1 - depth) * 13}vmin`,
-    "--brightness": 0.95 - depth * 0.65,
+    "--phase": `${-duration * ((i * 5 + 3) % 36) / 36}s`,
+    "--tail": `clamp(72px, ${10 + (1 - depth) * 14}vmin, 220px)`,
+    "--brightness": 1 - depth * 0.52,
   };
 });
 
@@ -67,13 +68,26 @@ export default function App() {
 
   const [q, setQ] = useState(initial.q);
   const [cosmos, setCosmos] = useState(false);
+  const search = (value) => {
+    if (value.trim().toLowerCase() !== activation) return setQ(value);
+    setQ("");
+    setCosmos(active => !active);
+  };
   useEffect(() => {
     let sequence = "";
     function onKey(e) {
-      if (e.target.closest("input,select,textarea") || e.ctrlKey || e.altKey || e.metaKey) return;
-      sequence = (sequence + e.key.toLowerCase()).slice(-12);
-      if (sequence.endsWith("thedayg0ne")) setCosmos(value => !value);
-      if (e.key === "Escape") setCosmos(false);
+      if (e.key === "Escape") {
+        sequence = "";
+        setCosmos(false);
+        return;
+      }
+      if (e.target.closest("input,select,textarea,[contenteditable]") || e.ctrlKey || e.altKey || e.metaKey) {
+        sequence = "";
+        return;
+      }
+      if (e.key.length !== 1) return;
+      sequence = (sequence + e.key.toLowerCase()).slice(-activation.length);
+      if (sequence === activation) setCosmos(value => !value);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -219,7 +233,7 @@ export default function App() {
       </header>
 
       <main className="page">
-        <Title num="07" title="TDG.routemaps" description={cosmos ? "Связь с орбитой установлена. Нажмите Esc для возвращения на Землю." : "Отметьте нужные сервисы, выберите формат и скачайте маршруты или домены."} />
+        <Title num="07" title="TDG.routemaps" description={cosmos ? <>Связь с орбитой установлена. <button className="rm-return" onClick={() => setCosmos(false)}>Вернуться на Землю</button></> : "Отметьте нужные сервисы, выберите формат и скачайте маршруты или домены."} />
 
         {error && (
           <div className="rm-error" role="alert">
@@ -244,7 +258,7 @@ export default function App() {
                   placeholder="Например, YouTube"
                   className="rm-control"
                   value={q}
-                  onChange={(e) => setQ(e.target.value)}
+                  onChange={(e) => search(e.target.value)}
                   type="search"
                 />
                 </div>
