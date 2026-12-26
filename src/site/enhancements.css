@@ -1,0 +1,266 @@
+.header {
+  position: sticky;
+  top: 12px;
+  z-index: 30;
+  margin-top: 12px;
+  padding: 0 22px;
+  height: 82px;
+  border: 1px solid #c594ff38;
+  border-radius: 15px;
+  background: #0c0713c9;
+  backdrop-filter: blur(22px);
+  box-shadow:
+    0 12px 45px #0009,
+    0 0 28px #933dff20;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.logo-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #d5aaff;
+  box-shadow: 0 0 16px #b568ff88;
+}
+.landing {
+  min-height: calc(100vh - 94px);
+}
+.orbiter {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  left: 10%;
+  top: 10%;
+  animation: orbit 18s linear infinite;
+  pointer-events: none;
+}
+.orbiter img {
+  position: absolute;
+  top: -32px;
+  left: calc(50% - 32px);
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 14px #bf7bff);
+  animation: counter-orbit 18s linear infinite;
+}
+.orbit-cd {
+  animation-delay: -6s;
+}
+.orbit-cd img {
+  animation-delay: -6s;
+}
+.orbit-folder {
+  animation-delay: -12s;
+}
+.orbit-folder img {
+  animation-delay: -12s;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes counter-orbit {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.socials {
+  flex-wrap: wrap;
+}
+.birthday {
+  color: #e0c0ff;
+  margin: 25px 0 0;
+  font-size: 13px;
+}
+.confetti {
+  display: inline-block;
+  margin-left: 10px;
+  animation: party 1s ease-in-out infinite alternate;
+  color: #fff;
+  text-shadow: 0 0 12px #c77bff;
+}
+@keyframes party {
+  from {
+    transform: translateY(0) rotate(-8deg);
+  }
+  to {
+    transform: translateY(-12px) rotate(8deg);
+  }
+}
+.stack-section {
+  padding: 30px 0 100px;
+}
+.stack-section h2,
+.github-projects h2,
+.github-history h2 {
+  font-size: clamp(32px, 4vw, 55px);
+  letter-spacing: -0.05em;
+}
+.stack-section h2 span {
+  color: #cc9cff;
+}
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.stack-list span {
+  border: 1px solid #bc87f252;
+  background: #1c1029;
+  padding: 11px 16px;
+  border-radius: 6px;
+  color: #eadcff;
+  font-size: 13px;
+  transition: 0.25s;
+}
+.stack-list span:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px #a94fff55;
+  border-color: #c68fff;
+}
+.section-heading {
+  position: relative;
+}
+.section-icon {
+  position: absolute;
+  right: 7%;
+  top: 28%;
+  width: 90px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 20px #bc6aff);
+  animation: float 5s ease-in-out infinite;
+}
+.section-intro {
+  max-width: 100%;
+  font-size: 16px;
+}
+.section-intro:last-of-type {
+  margin-bottom: 55px;
+}
+.github-projects,
+.github-history {
+  margin-top: 100px;
+}
+.github-projects > p,
+.github-history > p {
+  color: #b6abc2;
+  line-height: 1.7;
+}
+.github-projects h3 {
+  margin: 60px 0 20px;
+}
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.repo-card {
+  display: block;
+  min-width: 0;
+  padding: 22px;
+  background: #110b18;
+  border: 1px solid #ad7adb3b;
+  border-radius: 8px;
+  transition: 0.25s;
+}
+.repo-card:hover {
+  transform: translateY(-4px);
+  border-color: #cb9aff;
+  box-shadow: 0 0 25px #a64cff33;
+}
+.repo-card strong {
+  overflow-wrap: anywhere;
+}
+.repo-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #b7abc4;
+}
+.repo-card small {
+  color: #cba1f4;
+}
+.admin {
+  background:
+    radial-gradient(ellipse at 80% 0, #30124a, transparent 40%), #050408;
+}
+.admin header {
+  max-width: 1400px;
+  margin: auto;
+  background: #100a19cc;
+  border: 1px solid #bb86ee42;
+  border-radius: 12px;
+  backdrop-filter: blur(20px);
+}
+.admin form,
+.admin-body section {
+  border: 1px solid #bd80f452;
+  background: linear-gradient(135deg, #1a1122, #0c0910 70%);
+  border-radius: 10px;
+  box-shadow: 0 0 30px #9b4bea22;
+  padding: 30px;
+}
+.admin input,
+.admin textarea {
+  border-color: #a575cb66;
+  border-radius: 5px;
+  background: #08050d;
+}
+.admin button {
+  border-color: #c08df777;
+  background: #29183a;
+  border-radius: 5px;
+  transition: 0.2s;
+}
+.admin button:hover,
+.admin-body aside .selected {
+  background: #9f60d5;
+  color: white;
+  box-shadow: 0 0 18px #a54bff66;
+}
+.admin-body aside button {
+  background: #1a1025;
+}
+.admin h1 {
+  letter-spacing: -0.05em;
+}
+.card,
+.service,
+.repo-card,
+.timeline article {
+  animation: enter 0.7s both;
+}
+@media (max-width: 900px) {
+  .header {
+    height: auto;
+    padding: 14px 18px;
+    top: 8px;
+  }
+  .repo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .header {
+    gap: 10px;
+  }
+  .section-icon {
+    width: 56px;
+    right: 0;
+    top: 25px;
+  }
+  .repo-grid {
+    grid-template-columns: 1fr;
+  }
+  .orbiter img {
+    width: 50px;
+    height: 50px;
+  }
+  .section-intro:last-of-type {
+    margin-bottom: 40px;
+  }
+}

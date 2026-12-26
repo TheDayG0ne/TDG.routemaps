@@ -1,0 +1,98 @@
+/* Loaded after component styles: shared small-screen layout and touch targets. */
+@media (max-width: 900px) {
+  .page, .header, footer { min-width: 0; }
+  .landing > *, .intro-band > *, .live-card > *, .cards > *, .repo-grid > * { min-width: 0; }
+  .header .header-navigation { flex-wrap: wrap; width: 100%; gap: 10px; }
+  .header .header-navigation nav { flex: 1 1 100%; width: 100%; margin: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .header nav a { flex-shrink: 0; min-height: 44px; }
+  .header .monitoring-badge { min-height: 36px; }
+  .section-heading { position: relative; isolation: isolate; padding-top: 70px; }
+  .section-heading .section-icons { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .22; overflow: hidden; }
+  .section-heading .section-icons .section-icon { width: clamp(30px, 7vw, 46px); height: auto; animation: none !important; filter: none; }
+  .section-heading .section-icons .section-icon:nth-child(1) { top: 10px; left: 4%; right: auto; bottom: auto; }
+  .section-heading .section-icons .section-icon:nth-child(2) { top: 22px; right: 7%; left: auto; bottom: auto; }
+  .section-heading .section-icons .section-icon:nth-child(3) { bottom: 12px; left: 36%; top: auto; right: auto; }
+  .section-heading .section-icons .section-icon:nth-child(4) { bottom: 26px; right: 1%; top: auto; left: auto; }
+  .section-heading :is(h1,p) { overflow-wrap: anywhere; }
+  .uses-heading .section-heading { padding-right: 0; }
+  .monitor-controls label { min-width: 0; }
+}
+@media (max-width: 600px) {
+  .header, .page, footer { width: calc(100% - 28px); }
+  .header { position: relative; top: 0; margin-top: 8px; padding: 12px; gap: 8px; }
+  .header .logo { font-size: 18px; gap: 8px; }
+  .header .logo-avatar { width: 36px; height: 36px; }
+  .header nav { gap: 2px; }
+  .header nav a { padding: 12px 10px; }
+  .landing { padding: 42px 0; gap: 28px; min-height: 0; }
+  .landing h1 { font-size: clamp(48px, 15vw, 78px); }
+  .landing-copy > p { font-size: 15px; }
+  .orbital { width: min(100%, 350px); margin-inline: auto; }
+  .orbital .pc-balloon { width: 170px; padding: 10px; font-size: 11px; }
+  .actions { gap: 10px; }
+  .actions .button { flex: 1 1 140px; }
+  .button { min-height: 44px; }
+  .socials { gap: 16px; line-height: 1.7; }
+  .intro-band { padding: 45px 0; }
+  .expertise { padding: 50px 0; }
+  .stack-section, .partners, .github-stats { padding-bottom: 45px; }
+  .stack-list span { max-width: 100%; overflow-wrap: anywhere; padding: 9px 12px; }
+  .service, .card-info, .repo-card { padding: 20px; }
+  .partners > div { gap: 10px; }
+  .partners a { min-width: 0; padding: 16px; overflow-wrap: anywhere; }
+  .section-heading h1 { font-size: clamp(34px, 10vw, 54px); line-height: 1.08; }
+  .section-heading p { font-size: 15px; }
+  .journey-group { gap: 16px; margin-bottom: 40px; }
+  .timeline article { padding-left: 20px; }
+  .live-card.live-card-with-history { padding: 20px; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  .live-card .record { width: min(100%, 220px); margin-inline: auto; }
+  .live-panel { padding: 20px; min-width: 0; }
+  .live-recent time { flex-shrink: 0; }
+  .live-recent small { overflow-wrap: anywhere; }
+  .monitor-page, .uses-page { padding-top: 20px; padding-bottom: 50px; }
+  .monitor-summary { font-size: 17px; padding: 18px; }
+  .monitor-summary-row { align-items: flex-start; gap: 12px; }
+  .monitor-counts { gap: 6px; margin: 12px 0; flex: 1; }
+  .monitor-counts > span { padding: 8px 10px; font-size: 12px; }
+  .status-notices { margin-top: 12px; }
+  .monitor-controls { gap: 10px; }
+  .monitor-controls label { flex-basis: calc(50% - 10px); }
+  .monitor-controls label:first-child { flex-basis: 100%; }
+  .monitor-controls .monitor-view-toggle { width: 100%; min-height: 44px; }
+  .monitor-controls :is(input,select) { font-size: 16px; }
+  .monitor-card { padding: 16px; }
+  .monitor-card-title { gap: 6px; }
+  .monitor-card h3 { font-size: 15px; }
+  .monitor-uptimes { gap: 12px; }
+  .monitor-uptimes strong { font-size: 13px; }
+  .status-notices-panel { max-width: calc(100vw - 28px); }
+  .status-notices-content { max-height: 55dvh; }
+  .cat-crew-intro, .cat-games-grid { grid-template-columns: minmax(0, 1fr); }
+  .cat-game { padding: 18px; }
+  .quiz-photo { height: clamp(200px, 70vw, 300px); }
+  .cat-game-actions button { min-height: 44px; }
+  .share-button.is-inline { flex-wrap: wrap; padding: 14px; gap: 12px; }
+  .is-inline .share-button-popover { min-width: 0; flex-basis: 100%; }
+  .github-stats-grid { gap: 10px; }
+  .github-stats-grid > div { padding: 15px; }
+  .github-stats-grid strong { font-size: 28px; }
+  .github-calendar-scroll { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .github-stats .button { max-width: 100%; }
+  .community .community-chat { right: 10px; bottom: calc(76px + env(safe-area-inset-bottom)); width: calc(100vw - 20px); height: min(620px, calc(100dvh - 96px - env(safe-area-inset-bottom))); padding: 16px; gap: 8px; }
+  .community .chat-composer :is(input,textarea) { font-size: 16px; }
+  .community .chat-toggle { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); min-height: 44px; }
+  .community .community-ring { top: auto; bottom: calc(150px + env(safe-area-inset-bottom)); width: 44px; height: 100px; transition: height .35s cubic-bezier(.2,.8,.2,1), opacity .3s ease, transform .4s ease, visibility 0s; }
+  .community.chat-is-open .community-ring { display: block; opacity: 0; visibility: hidden; transform: translateX(-100%); pointer-events: none; animation: none; transition: height .35s ease, opacity .25s ease, transform .35s ease, visibility 0s .35s; }
+  .community .ring-heading { width: 44px; height: 100px; }
+  .community .community-ring.is-open { height: 256px; }
+  .community .ring-actions :is(a,button) { width: 36px; height: 40px; }
+  footer { margin-top: 45px; padding-bottom: calc(90px + env(safe-area-inset-bottom)); line-height: 1.8; overflow-wrap: anywhere; }
+  .admin header { padding: 16px; flex-wrap: wrap; }
+  .admin-body { padding: 0 12px; gap: 16px; }
+  .admin-body section { padding: 16px; }
+  .editor-card { padding: 14px; min-width: 0; }
+  .admin :is(input,textarea,select) { font-size: 16px; min-width: 0; }
+}
+@media (hover: none) {
+  .card:hover, .service:hover, .expertise-grid .service:hover, .button:hover, .repo-card:hover, .partners a:hover { transform: none; }
+}

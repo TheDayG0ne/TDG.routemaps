@@ -1,0 +1,287 @@
+/* Keep the decorative orbital outlines without restoring the avatar disc. */
+.orb-core {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.orb-core img {
+  object-fit: contain;
+}
+
+.section-icons .section-icon:nth-child(1) {
+  top: 0;
+  left: 0;
+  width: 50px;
+}
+.section-icons .section-icon:nth-child(2) {
+  top: 4%;
+  right: 0;
+  width: 42px;
+  animation-delay: -1s;
+}
+.section-icons .section-icon:nth-child(3) {
+  bottom: 0;
+  left: 10%;
+  width: 44px;
+  animation-delay: -2s;
+}
+.section-icons .section-icon:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  width: 50px;
+  animation-delay: -3s;
+}
+
+.partner-mark {
+  position: relative;
+  overflow: hidden;
+}
+.partner-mark img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  z-index: 1;
+}
+.partner-mark img[hidden] {
+  display: none;
+}
+.partner-mark--purple img {
+  background: #6835a1;
+}
+.partner-mark--black img {
+  background: #000;
+}
+
+/* overflow: clip on the page wrapper allows the sticky header to follow the viewport. */
+.logo {
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+
+.footer-cats-link {
+  color: #d7b4f4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Ambient movement does not depend on scroll observers. */
+@keyframes ambient-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+.section-icons .section-icon {
+  animation: ambient-bob 2.8s ease-in-out infinite !important;
+}
+.button,
+.card,
+.service {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.button:hover,
+.card:hover,
+.service:hover {
+  transform: translateY(-7px);
+}
+
+/* The orbit scales with its container. */
+.orbiter {
+  inset: 14%;
+  width: 72%;
+  height: 72%;
+  animation: orbit-around-avatar 12s linear infinite !important;
+  animation-delay: var(--orbit-delay, 0s) !important;
+  transform-origin: center;
+}
+
+.orbiter img {
+  top: -29px;
+  left: calc(50% - 29px);
+  width: 58px;
+  height: 58px;
+  animation: keep-icon-upright 12s linear infinite !important;
+  animation-delay: var(--orbit-delay, 0s) !important;
+  transform: none;
+}
+
+.orbit-cd {
+  --orbit-delay: -4s;
+}
+.orbit-folder {
+  --orbit-delay: -8s;
+}
+
+@keyframes orbit-around-avatar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes keep-icon-upright {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.stack-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stack-list img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+/* Reveal animation is progressive enhancement: content stays visible if
+   IntersectionObserver or JavaScript is unavailable. */
+.motion-ready .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease;
+}
+
+.motion-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* The legacy enter animation retained transform via fill-mode: both,
+   overriding the service hover transform even after it finished. */
+.expertise-grid .service {
+  animation: none;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 280ms ease,
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+.expertise-grid .service::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 90% 0, #b26cff35, transparent 70%);
+  transition: opacity 280ms ease;
+}
+.expertise-grid .service:hover {
+  transform: translateY(-9px);
+  border-color: #d1a2ff;
+  box-shadow: 0 18px 45px #9b4bea35;
+}
+.expertise-grid .service:hover::before {
+  opacity: 1;
+}
+.expertise-grid .service > i {
+  transition:
+    transform 280ms ease,
+    text-shadow 280ms ease;
+}
+.expertise-grid .service:hover > i {
+  transform: translateY(-4px) rotate(-8deg) scale(1.15);
+  text-shadow: 0 0 28px #d7a2ff;
+}
+
+.birthday {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  position: relative;
+  padding: 26px;
+  margin: 32px 0;
+  border: 1px solid #cd98ff90;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 100% 0, #8c46b94d, transparent 70%), #21102e;
+  box-shadow:
+    0 12px 40px #8b3ec72b,
+    inset 0 1px #ffffff20;
+}
+.birthday-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  font-size: 26px;
+  border-radius: 14px;
+  background: #d3afff;
+  color: #311143;
+  box-shadow: 0 0 25px #ba77ff45;
+}
+.birthday-copy {
+  display: grid;
+  gap: 9px;
+}
+.birthday-copy > strong {
+  font-size: 17px;
+  color: #fff2ff;
+}
+.birthday-copy > span:last-child {
+  color: #cab2db;
+  font-size: 12px;
+}
+.birthday-count {
+  display: grid;
+  gap: 4px;
+  margin-left: auto;
+  text-align: center;
+}
+.birthday-count strong {
+  color: #e8c9ff;
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.birthday-count span {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.birthday-count .birthday-clock { margin-top: 8px; color: #f0d9ff; font: 700 18px 'Space Mono', monospace; font-variant-numeric: tabular-nums; }
+.birthday-clock small { color: #a994b8; font: 9px Manrope, sans-serif; letter-spacing: 0; }
+.birthday-count .birthday-unix { color: #8f7d9c; font: 9px 'Space Mono', monospace; }
+.scrobbler-entry {
+  padding: 22px 0;
+}
+.scrobbler-entry + .scrobbler-entry {
+  border-top: 1px solid #bf8eeb40;
+}
+.live-card .scrobbler-entry h2 {
+  font-size: clamp(24px, 3vw, 38px);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .birthday {
+    flex-wrap: wrap;
+    padding: 22px;
+    gap: 16px;
+  }
+  .birthday-count {
+    width: 100%;
+    padding-top: 18px;
+    border-top: 1px solid #cd98ff40;
+  }
+}

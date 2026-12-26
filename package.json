@@ -1,0 +1,30 @@
+{
+  "name": "tdg-routemaps",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "author": "TheDayG0ne <https://thedayg0ne.ru>",
+  "repository": "github:TheDayG0ne/TDG.routemap",
+  "type": "module",
+  "description": "TDG.routemaps — генератор списков подсетей для Keenetic/Netcraze, Windows, OpenWRT и других роутеров",
+  "scripts": {
+    "dev": "concurrently -k \"node --watch server/index.js\" \"vite --host\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "sync": "node server/sync-cli.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "express": "^4.22.1",
+    "jszip": "^3.10.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tar": "^7.5.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "vite": "^6.3.5"
+  }
+}

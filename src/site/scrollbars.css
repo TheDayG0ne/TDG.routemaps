@@ -1,0 +1,11 @@
+/* Shared native-scrollbar skin: page, dialogs, editors and nested feeds. */
+:root, html body * { scrollbar-width: thin; scrollbar-color: #a879c6 #140c1e; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #140c1e; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#b38bd0, #78489e); border: 2px solid #140c1e; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #c59ae3; }
+::-webkit-scrollbar-corner { background: #140c1e; }
+/* Notice cards can still be scrolled with wheel/touch on short screens,
+   but never expose a scrollbar while morphing. */
+html body .site-notices, html body .site-notices *, html body .status-notices-content { scrollbar-width: none; }
+.site-notices::-webkit-scrollbar, .site-notices *::-webkit-scrollbar, .status-notices-content::-webkit-scrollbar { display: none; width: 0; height: 0; }

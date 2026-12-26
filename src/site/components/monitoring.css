@@ -1,0 +1,68 @@
+.header .header-navigation { display: flex; align-items: center; gap: 10px; min-width: 0; margin-left: auto; }
+.header .monitoring-badge { display: flex; align-items: center; gap: 9px; padding: 6px 10px; margin: 0; border: 1px solid currentColor; border-radius: 30px; white-space: nowrap; background: #100c18; font-size: 12px; flex-shrink: 0; }
+.monitoring-badge strong, .monitoring-badge small { display: block; }
+.monitoring-badge small { font-size: 10px; margin-top: 3px; }
+.monitor-up { color: #8ae2b1; }.monitor-degraded { color: #f0c873; }.monitor-down { color: #ff8399; }.monitor-maintenance { color: #aab5ff; }.monitor-unknown { color: #b6aac3; }
+.monitor-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; flex-shrink: 0; }
+.monitor-page { padding: 40px 0 100px; font-family: inherit; }
+.monitor-page :is(button, input, select, textarea) { font-family: inherit; }
+.monitor-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 28px 0; }
+.monitor-controls label { display: grid; gap: 8px; flex: 1 1 180px; font-size: 13px; color: #cdbbdb; }
+.monitor-controls input, .monitor-controls select { width: 100%; min-width: 0; padding: 12px; border: 1px solid #bd80f440; border-radius: 12px; background: #140e1c; color: #f4eaff; }
+.monitor-controls .monitor-view-toggle { flex-shrink: 0; border: 1px solid #bd80f480; border-radius: 12px; background: #291735; color: #efddff; padding: 12px 18px; cursor: pointer; transition: background .25s, box-shadow .25s; }
+.monitor-view-toggle:hover { background: #49305e; box-shadow: 0 0 20px #bd80f425; }
+.monitor-view-toggle:focus-visible { outline: 2px solid #d9b4ff; outline-offset: 3px; }
+.monitor-page.is-compact .monitor-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.is-compact .monitor-card { display: grid; grid-template-columns: minmax(180px, 1.3fr) minmax(120px, 1fr) minmax(200px, 1.4fr); align-items: center; gap: 12px 24px; padding: 16px 0; border: 0; border-bottom: 1px solid #bd80f435; border-radius: 0; background: transparent; }
+.is-compact .monitor-card-title { grid-column: 1; }
+.is-compact .monitor-card > .monitor-meta { grid-column: 1; margin: 0; }
+.is-compact .monitor-history { grid-column: 2; grid-row: 1 / 3; }
+.is-compact .monitor-uptimes { grid-column: 3; grid-row: 1 / 3; margin: 0; }
+.is-compact .monitor-details { display: none; }
+.is-compact .monitor-history { height: 15px; margin: 14px 0; gap: 2px; }
+.is-compact .monitor-chart, .is-compact .monitor-no-graph { height: 42px; }
+.is-compact .monitor-uptimes { gap: 12px; margin-bottom: 12px; }
+.is-compact .monitor-card h3 { font-size: 15px; }
+.monitor-uptimes .uptime-track { height: 8px; border-radius: 20px; overflow: hidden; background: #e46c8950; box-shadow: inset 0 1px 4px #0005; }
+.monitor-uptimes .uptime-track > span { display: block; height: 100%; margin: 0; border-radius: inherit; background: linear-gradient(90deg, #6fbdac, #9ce6ba); transition: width .5s ease, filter .25s ease, background-position .5s ease; background-size: 200% 100%; }
+.monitor-uptimes .uptime-track.is-empty { background: repeating-linear-gradient(120deg, #ffffff0a 0 5px, #ffffff03 5px 10px); }
+.monitor-summary-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; }
+.status-notices { position: relative; margin-left: auto; flex-shrink: 0; z-index: 110; }
+.status-notices-toggle { position: relative; width: 48px; height: 48px; border: 1px solid #c99bff80; border-radius: 50%; background: #241331; color: #ead4ff; font-size: 20px; cursor: pointer; box-shadow: 0 8px 24px #0006; }
+.status-notices-toggle > span { position: absolute; top: -5px; right: -4px; font-size: 11px; background: #c99bff; color: #160c20; padding: 3px 6px; border-radius: 20px; }
+.status-notices-panel { position: absolute; top: 58px; right: 0; width: 48px; display: grid; grid-template-rows: 0fr; overflow: hidden; border: 1px solid transparent; border-radius: 16px; background: #22172df5; backdrop-filter: blur(20px); box-shadow: 0 15px 60px #0009; visibility: hidden; transition: width 450ms cubic-bezier(.2,.8,.2,1), grid-template-rows 450ms ease, border-radius 450ms ease, visibility 0s 450ms; }
+.status-notices-content { min-height: 0; overflow: auto; max-height: min(65vh, 600px); padding: 0 22px; opacity: 0; transform: translateX(24px); transition: opacity 180ms ease, padding 450ms ease, transform 350ms ease; }
+.status-notices.is-open .status-notices-panel { width: min(430px, calc(100vw - 40px)); grid-template-rows: 1fr; visibility: visible; border-color: #bd80f460; border-radius: 20px; transition-delay: 0s; }
+.status-notices.is-open .status-notices-content { padding: 22px; opacity: 1; transform: none; }
+.status-notices-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.status-notices-heading button { border: 0; background: transparent; color: inherit; font-size: 26px; cursor: pointer; }
+.status-notices-panel article + article { border-top: 1px solid #bd80f435; margin-top: 20px; }
+.status-markdown { line-height: 1.7; overflow-wrap: anywhere; font-size: 14px; color: #d0bfdc; }
+.status-markdown :is(h1,h2,h3,h4) { font-size: 1.1em; letter-spacing: normal; }
+.status-markdown a { color: #d9b4ff; text-decoration: underline; }
+.status-markdown pre { overflow: auto; padding: 12px; background: #0004; border-radius: 8px; }
+.status-markdown blockquote { border-left: 3px solid #c99bff; padding-left: 14px; margin-left: 0; }
+.status-markdown table { display: block; overflow: auto; border-collapse: collapse; }
+.status-markdown :is(td,th) { padding: 6px 10px; border: 1px solid #bd80f435; }
+@keyframes notices-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .status-notices-panel { animation: none; } }.monitor-page h1 { font-size: clamp(36px, 6vw, 72px); letter-spacing: -.05em; }.monitor-page h1 span { color: #c99bff; }.monitor-page > p { color: #b6aac3; line-height: 1.7; }
+.monitor-summary { display: flex; align-items: center; gap: 14px; padding: 24px; border: 1px solid currentColor; border-radius: 18px; font-size: 22px; margin: 24px 0; }
+.monitor-counts { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }.monitor-counts > span { background: #20142d; padding: 12px 18px; border-radius: 12px; }.monitor-counts strong { color: #d9b4ff; }
+.monitor-incident { border: 1px solid #f0c87366; background: #f0c8730a; padding: 22px; border-radius: 18px; margin: 24px 0; }.monitor-incident p { white-space: pre-wrap; line-height: 1.8; overflow-wrap: anywhere; }.monitor-incident h2 { font-size: 22px; }
+.monitor-group { margin: 38px 0; }.monitor-group > h2 { font-size: 26px; }.monitor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }.monitor-card { min-width: 0; background: linear-gradient(135deg, #1a1122, #0c0910); border: 1px solid #bd80f435; border-radius: 20px; padding: 22px; }
+.monitor-card-title { display: flex; align-items: start; flex-wrap: wrap; justify-content: space-between; gap: 10px; }.monitor-card h3 { font-size: 17px; margin: 0; overflow-wrap: anywhere; }.monitor-status { background: transparent !important; font-size: 12px; }
+.monitor-meta { color: #aa9ab8; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }.monitor-history { display: flex; gap: 3px; height: 30px; margin: 22px 0; }.monitor-history > span { flex: 1; min-width: 0; border-radius: 3px; background: #766881; }.status-1 { color: #8ae2b1; background: #68cd99 !important; }.status-0 { color: #ff8399; background: #df627c !important; }.status-2 { color: #f0c873; background: #e1b959 !important; }.status-3 { color: #aab5ff; background: #8b99ef !important; }.monitor-status.status-1, .monitor-status.status-0, .monitor-status.status-2, .monitor-status.status-3 { background: transparent !important; }
+.monitor-uptimes { display: flex; gap: 24px; margin-bottom: 22px; }.monitor-uptimes > div { flex: 1; min-width: 0; }.monitor-uptimes span, .monitor-uptimes strong { display: block; margin-bottom: 6px; }.monitor-uptimes span { color: #aa9ab8; font-size: 12px; }.monitor-uptimes meter { width: 100%; accent-color: #a879c6; }.monitor-chart { width: 100%; height: 100px; display: block; }.monitor-chart-label { display: flex; justify-content: space-between; gap: 12px; color: #aa9ab8; font-size: 10px; }.monitor-no-graph { height: 100px; display: grid; place-items: center; color: #aa9ab8; font-size: 13px; }
+.monitor-card { transition: padding .45s ease, border-radius .45s ease, background-color .45s ease; animation: monitor-layout-in .45s ease both; }
+.monitor-uptimes .uptime-track { transition: transform .25s ease, box-shadow .25s ease; }
+.monitor-uptimes .uptime-track:hover { transform: scaleY(1.5); box-shadow: 0 0 16px #9ce6ba65; }
+.monitor-uptimes .uptime-track:hover > span { filter: brightness(1.25); background-position: 100% 0; }
+.monitor-history > span { transition: transform .2s ease, filter .2s ease; }
+.monitor-history > span:hover { transform: scaleY(1.4); filter: brightness(1.3); }
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+@keyframes monitor-layout-in { from { opacity: .3; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 700px) { .is-compact .monitor-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; } .is-compact .monitor-history { grid-column: 2; grid-row: 1 / 3; } .is-compact .monitor-uptimes { grid-column: 1 / -1; grid-row: 3; } }
+@media (prefers-reduced-motion: reduce) { .monitor-card, .monitor-history > span, .monitor-uptimes .uptime-track, .status-notices-panel, .status-notices-content { animation: none; transition: none; } }
+@media (max-width: 1200px) { .header { flex-wrap: wrap; height: auto; gap: 12px; padding-top: 14px; padding-bottom: 14px; } .header nav { margin-left: auto; } }
+@media (max-width: 900px) { .header .header-navigation { width: 100%; }.header .header-navigation nav { min-width: 0; flex: 1; }.header .monitoring-badge { padding: 8px; }.monitor-grid { grid-template-columns: minmax(0, 1fr); } }
